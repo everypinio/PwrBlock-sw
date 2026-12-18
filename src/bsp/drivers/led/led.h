@@ -26,6 +26,7 @@ typedef enum
     LED_COLOR_BLUE,
     LED_COLOR_YELLOW,
     LED_COLOR_MAGENTA,
+    LED_COLOR_USER,
 } LedColor;
 
 /**
@@ -33,6 +34,17 @@ typedef enum
  *
  */
 void led_init(void);
+
+
+/**
+ * @brief Set user_custom_color for USR LED in CUSTOM state.
+ *
+ * @param red 8 bits of RED part in RGB;
+ * @param green 8 bits of GREEN part in RGB;
+ * @param blue 8 bits of BLUE part in RGB.
+ */
+void led_set_user_color(uint8_t red, uint8_t green, uint8_t blue);
+
 
 /**
  * @brief Set color for led.

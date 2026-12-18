@@ -231,6 +231,8 @@ const scpi_command_t scpi_commands[] = {
     {.pattern  = "CALibration:CURRent:OFFSet?",
      .callback = SCPI_CalibrationCurrentOffsetQ},
     {.pattern = "CALibration:STORe", .callback = SCPI_CalibrationStore},
+    {.pattern = "LED:SET:STATe", .callback = SCPI_LEDSetState},
+    {.pattern = "LED:SET:COLor", .callback = SCPI_LEDSetColor},
 
     SCPI_CMD_LIST_END
 };

@@ -95,3 +95,11 @@ void led_app_set_alarm(IndicationLedName led_name)
     };
     osMessageQueuePut(indication_q, &msg, 0U, 0U);
 }
+
+void led_app_set_custom(IndicationLedName led_name)
+{
+    IndicationQueueMessage msg = {
+        .led_name = led_name, .state = INDICATION_STATE_CUSTOM
+    };
+    osMessageQueuePut(indication_q, &msg, 0U, 0U);
+}

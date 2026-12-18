@@ -329,3 +329,22 @@ scpi_result_t SCPI_CalibrationCurrentOffsetQ(scpi_t* context);
  * @return scpi_result_t
  */
 scpi_result_t SCPI_CalibrationStore(scpi_t* context);
+
+/**
+ * LED:SET:STATe
+ * @brief Change state of selected USR LED.
+ *
+ * @param context
+ * @return scpi_result_t
+ */
+scpi_result_t SCPI_LEDSetState(scpi_t* context);
+
+
+/**
+ * LED:SET:COLor
+ * @brief Change color of USR LED in INDICATION_STATE_CUSTOM.
+ *
+ * @param context
+ * @return scpi_result_t
+ */
+scpi_result_t SCPI_LEDSetColor(scpi_t* context);

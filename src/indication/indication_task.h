@@ -61,3 +61,10 @@ void led_app_set_warning(IndicationLedName led_name);
  * @param led_name Naming of led in system.
  */
 void led_app_set_alarm(IndicationLedName led_name);
+
+/**
+ * @brief Command to indication to set led in Custom state.
+ *
+ * @param led_name Naming of led in system.
+ */
+void led_app_set_custom(IndicationLedName led_name);

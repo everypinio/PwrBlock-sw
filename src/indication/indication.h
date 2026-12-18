@@ -36,6 +36,7 @@ typedef enum
     INDICATION_STATE_CONSTRAIN,
     INDICATION_STATE_WARNING,
     INDICATION_STATE_ALARM,
+    INDICATION_STATE_CUSTOM,
 } IndicationState;
 
 /**
@@ -58,3 +59,12 @@ void indication_set_state(IndicationLedName name, IndicationState state);
  * @param ticks Ticks passed from previous update (scale of milli seconds).
  */
 void indication_update(uint32_t ticks);
+
+/**
+ * @brief Set LED_COLOR_USER
+ *
+ * @param red 8 bits of RED part in RGB;
+ * @param green 8 bits of GREEN part in RGB;
+ * @param blue 8 bits of BLUE part in RGB.
+ */
+void indication_set_user_color(uint8_t red, uint8_t green, uint8_t blue);

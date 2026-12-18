@@ -16,6 +16,7 @@
 
 #include "control.h"
 
+#include "indication/indication_task.h"
 #include "monitor/monitor_task.h"
 #include "regulator/regulator_task.h"
 
@@ -476,5 +477,52 @@ scpi_result_t SCPI_CalibrationStore(scpi_t* context)
     (void)context;
     // Process storing calibration consts
     regulator_calib_store();
+    return SCPI_RES_OK;
+}
+
+scpi_result_t SCPI_LEDSetState(scpi_t* context)
+{
+
+    scpi_number_t state;
+    if (!SCPI_ParamNumber(context, scpi_special_numbers_def, &state, TRUE)) {
+        return SCPI_RES_ERR;
+    }
+    switch ((IndicationState)state.content.value) {
+        case INDICATION_STATE_OFF: led_app_set_off(INDICATION_USR); break;
+        case INDICATION_STATE_NORM: led_app_set_norm(INDICATION_USR); break;
+        case INDICATION_STATE_ACT: led_app_set_act(INDICATION_USR); break;
+        case INDICATION_STATE_CONSTRAIN:
+            led_app_set_constrain(INDICATION_USR);
+            break;
+        case INDICATION_STATE_WARNING:
+            led_app_set_warning(INDICATION_USR);
+            break;
+        case INDICATION_STATE_ALARM: led_app_set_alarm(INDICATION_USR); break;
+        case INDICATION_STATE_CUSTOM: led_app_set_custom(INDICATION_USR); break;
+    }
+    return SCPI_RES_OK;
+}
+
+scpi_result_t SCPI_LEDSetColor(scpi_t* context)
+{
+    int32_t numbers[3];
+    size_t  count = 0;
+
+    if (!SCPI_ParamArrayInt32(
+            context, numbers, 3, &count, SCPI_FORMAT_ASCII, TRUE
+        )) {
+        return SCPI_RES_ERR;
+    }
+
+    if (count != 3) {
+        return SCPI_RES_ERR;
+    }
+
+    uint8_t red   = numbers[0] < 0 ? 0 : (numbers[0] > 255 ? 255 : numbers[0]);
+    uint8_t green = numbers[1] < 0 ? 0 : (numbers[1] > 255 ? 255 : numbers[1]);
+    uint8_t blue  = numbers[2] < 0 ? 0 : (numbers[2] > 255 ? 255 : numbers[2]);
+
+    indication_set_user_color(red, green, blue);
+
     return SCPI_RES_OK;
 }
