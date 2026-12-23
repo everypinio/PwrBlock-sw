@@ -92,6 +92,13 @@ void indication_set_state(IndicationLedName name, IndicationState state)
             leds[name].tick_count = 0;
             break;
         }
+        case INDICATION_STATE_CUSTOM: {
+            leds[name].color      = LED_COLOR_USER;
+            leds[name].effect     = INDICATION_EFFECT_STATIC;
+            leds[name].period     = 0;
+            leds[name].tick_count = 0;
+            break;
+        }
         default: {
             break;
         }
@@ -121,4 +128,9 @@ void indication_update(uint32_t ticks)
             }
         }
     }
+}
+
+void indication_set_user_color(uint8_t red, uint8_t green, uint8_t blue)
+{
+    led_set_user_color(red, green, blue);
 }

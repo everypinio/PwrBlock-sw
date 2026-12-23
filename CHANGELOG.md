@@ -7,6 +7,8 @@ This project uses semantic versioning with tags like `v0.1.0`. See
 
 ## Unreleased
 
+- Added SCPI commands for USR LED contiol.
+
 ## v0.1.0
 
 Initial public test release.

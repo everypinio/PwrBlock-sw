@@ -25,6 +25,14 @@ void led_init(void)
     ws2812b_init();
 }
 
+static Ws2812Color user_custom_color;
+
+void led_set_user_color(uint8_t red, uint8_t green, uint8_t blue) {
+    user_custom_color.red = red;
+    user_custom_color.green = green;
+    user_custom_color.blue = blue;
+}
+
 void led_set(uint32_t pos, LedColor color)
 {
     Ws2812Color ws_color;
@@ -63,6 +71,10 @@ void led_set(uint32_t pos, LedColor color)
             ws_color.red   = (uint8_t)(0xE1 * LED_BRIGHTNESS_RATIO);
             ws_color.green = (uint8_t)(0x60 * LED_BRIGHTNESS_RATIO);
             ws_color.blue  = (uint8_t)(0xF6 * LED_BRIGHTNESS_RATIO);
+            break;
+        }
+        case LED_COLOR_USER: {
+            ws_color = user_custom_color;
             break;
         }
     }
